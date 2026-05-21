@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>a little message for you 🐻</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #fff8f0;
+    font-family: 'Baloo 2', cursive;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .dots {
+    position: fixed;
+    width: 100%; height: 100%;
+    top: 0; left: 0;
+    background-image: radial-gradient(#f0d9c8 1.5px, transparent 1.5px);
+    background-size: 28px 28px;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .scene {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+  }
+
+  /* ---- BEAR ---- */
+  .bear-wrap {
+    position: relative;
+    width: 200px;
+    height: 200px;
+  }
+
+  .bear-wrap svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 8px 24px rgba(180,120,60,0.18));
+  }
+
+  /* bounce on load */
+  @keyframes bounceIn {
+    0%   { transform: scale(0.3) translateY(40px); opacity: 0; }
+    60%  { transform: scale(1.1) translateY(-8px); opacity: 1; }
+    80%  { transform: scale(0.95); }
+    100% { transform: scale(1) translateY(0); }
+  }
+  .bear-wrap { animation: bounceIn 0.8s cubic-bezier(.36,.07,.19,.97) both; }
+
+  /* gentle float */
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50%      { transform: translateY(-8px); }
+  }
+  .bear-wrap { animation: bounceIn 0.8s cubic-bezier(.36,.07,.19,.97) both, float 3.5s ease-in-out 0.9s infinite; }
+
+  /* wink — left eye closes after 5.5s */
+  #eye-left {
+    transform-origin: 78px 78px;
+    animation: wink 0.35s ease-in-out 5.6s 3 alternate;
+  }
+  @keyframes wink {
+    0%   { transform: scaleY(1); }
+    50%  { transform: scaleY(0.08); }
+    100% { transform: scaleY(1); }
+  }
+
+  /* ---- SPEECH BUBBLE ---- */
+  .bubble {
+    background: #fff;
+    border: 2.5px solid #e8c9a8;
+    border-radius: 24px;
+    padding: 18px 28px;
+    max-width: 340px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 4px 20px rgba(200,140,80,0.12);
+  }
+
+  .bubble::before {
+    content: '';
+    position: absolute;
+    top: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 0 12px 18px 12px;
+    border-style: solid;
+    border-color: transparent transparent #e8c9a8 transparent;
+  }
+  .bubble::after {
+    content: '';
+    position: absolute;
+    top: -13px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 0 10px 15px 10px;
+    border-style: solid;
+    border-color: transparent transparent #fff transparent;
+  }
+
+  /* ---- MESSAGES ---- */
+  .messages {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+  }
+
+  .msg {
+    font-size: 1.05rem;
+    color: #7a4a22;
+    line-height: 1.5;
+    opacity: 0;
+    transform: translateY(6px);
+    animation: fadeUp 0.55s ease forwards;
+  }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .msg:nth-child(1) { animation-delay: 0.5s;  font-size: 1.4rem; font-weight: 700; color: #c26a20; }
+  .msg:nth-child(2) { animation-delay: 1.5s;  }
+  .msg:nth-child(3) { animation-delay: 2.5s;  font-weight: 600; }
+  .msg:nth-child(4) { animation-delay: 3.5s;  font-size: 1.15rem; font-weight: 700; color: #c26a20; }
+  .msg:nth-child(5) { animation-delay: 4.5s;  font-style: italic; }
+  .msg:nth-child(6) { animation-delay: 5.5s;  font-weight: 700; color: #c26a20; font-size: 1.1rem; }
+
+  /* tiny heart floating */
+  @keyframes floatHeart {
+    0%   { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-60px) scale(0.5); opacity: 0; }
+  }
+  .heart {
+    position: absolute;
+    font-size: 1.2rem;
+    animation: floatHeart 2s ease-in-out 6.2s both;
+    right: 20px;
+    bottom: 10px;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+<div class="dots"></div>
+
+<div class="scene">
+
+  <!-- BEAR -->
+  <div class="bear-wrap">
+    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+
+      <!-- left ear -->
+      <circle cx="52" cy="55" r="28" fill="#c9834a"/>
+      <circle cx="52" cy="55" r="16" fill="#e8a87c"/>
+
+      <!-- right ear -->
+      <circle cx="148" cy="55" r="28" fill="#c9834a"/>
+      <circle cx="148" cy="55" r="16" fill="#e8a87c"/>
+
+      <!-- head -->
+      <circle cx="100" cy="105" r="72" fill="#d99060"/>
+
+      <!-- blush left -->
+      <ellipse cx="64" cy="120" rx="16" ry="10" fill="#f5a882" opacity="0.55"/>
+      <!-- blush right -->
+      <ellipse cx="136" cy="120" rx="16" ry="10" fill="#f5a882" opacity="0.55"/>
+
+      <!-- eye left (winks) -->
+      <g id="eye-left">
+        <ellipse cx="78" cy="95" rx="10" ry="11" fill="#3d2008"/>
+        <circle cx="82" cy="91" r="3.5" fill="#fff" opacity="0.8"/>
+      </g>
+
+      <!-- eye right -->
+      <ellipse cx="122" cy="95" rx="10" ry="11" fill="#3d2008"/>
+      <circle cx="126" cy="91" r="3.5" fill="#fff" opacity="0.8"/>
+
+      <!-- snout -->
+      <ellipse cx="100" cy="126" rx="22" ry="16" fill="#e8a87c"/>
+
+      <!-- nose -->
+      <ellipse cx="100" cy="118" rx="9" ry="6" fill="#3d2008"/>
+
+      <!-- mouth -->
+      <path d="M 88 128 Q 100 140 112 128" stroke="#3d2008" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+
+    </svg>
+    <div class="heart">💛</div>
+  </div>
+
+  <!-- BUBBLE + MESSAGES -->
+  <div class="bubble">
+    <div class="messages">
+      <div class="msg">hi there! 🐻</div>
+      <div class="msg">you look sad... it's okay.</div>
+      <div class="msg">don't overthink it, really.</div>
+      <div class="msg">you'll do great ✨</div>
+      <div class="msg">close or far, you're always in our hearts.</div>
+      <div class="msg">especially in mine 💛 😉</div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
